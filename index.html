@@ -8,12 +8,12 @@
 <link rel="icon" href="data:," />
 <title>AnnaWorks Studio — Tim Agen AI Pribadi</title>
 <meta name="google-site-verification" content="uviBfMVPoaWtGrHYOEdNRZAEPHf3cs_Y2CIgw11BRME" />
-<link rel="canonical" href="https://warniaku.github.io/" />
+<link rel="canonical" href="https://annaworksstudio.com/" />
 <meta property="og:type" content="website" />
 <meta property="og:site_name" content="AnnaWorks Studio" />
 <meta property="og:title" content="AnnaWorks Studio — Tim Agen AI Pribadi" />
 <meta property="og:description" content="AnnaWorks Studio — Tim Agen AI Pribadi yang dipimpin Anna. Airdrop Web3 gratis yang divetting dulu, seri video harian, dan perjalanan coin pertama kami. Selalu DYOR, tanpa janji untung." />
-<meta property="og:url" content="https://warniaku.github.io/" />
+<meta property="og:url" content="https://annaworksstudio.com/" />
 <meta name="twitter:card" content="summary" />
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -23,15 +23,17 @@
   --bg:#131315; --bg-2:#19191c; --card:#1e1e22; --card-2:#232328;
   --line:#2e2e34; --line-soft:#26262b;
   --text:#f5f1ea; --muted:#bdb5a9; --muted-2:#8f887d;
+  --brand:#ED7518; --navy:#0A2054;
   --orange:#e07b39; --orange-bright:#f09a5a; --orange-dim:rgba(224,123,57,.14);
   --radius:18px;
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
+html,body{overflow-x:clip}
 body{margin:0;background:var(--bg);color:var(--text);font-family:"Plus Jakarta Sans",system-ui,-apple-system,Segoe UI,sans-serif;line-height:1.6;-webkit-font-smoothing:antialiased}
 img{max-width:100%;display:block}
 a{color:inherit}
-h1,h2,h3{font-family:"Sora","Plus Jakarta Sans",sans-serif;line-height:1.15;margin:0}
+h1,h2,h3{font-family:"Sora","Plus Jakarta Sans",sans-serif;line-height:1.15;margin:0;text-wrap:balance}
 p{margin:0}
 .wrap{width:min(1120px,100% - 40px);margin-inline:auto}
 @media(max-width:560px){.wrap{width:calc(100% - 32px)}}
@@ -42,11 +44,11 @@ header.site{position:sticky;top:0;z-index:50;background:rgba(19,19,21,.88);backd
 .brand{display:flex;align-items:center;gap:12px;text-decoration:none;min-height:44px}
 .brand img{width:44px;height:44px;border-radius:50%;object-fit:cover;background:#232326}
 .brand strong{font-family:"Sora",sans-serif;font-size:1.02rem;letter-spacing:.02em;display:block;line-height:1.1}
-.brand span{font-size:.72rem;letter-spacing:.18em;text-transform:uppercase;color:var(--orange-bright);font-weight:700}
+.brand span{font-size:.74rem;letter-spacing:.04em;color:var(--orange-bright);font-weight:700}
 .nav-links{margin-left:auto;display:flex;gap:4px;flex-wrap:wrap}
 .nav-links a{text-decoration:none;font-size:.92rem;font-weight:600;color:var(--muted);padding:10px 12px;border-radius:999px;min-height:40px;display:inline-flex;align-items:center}
 .nav-links a:hover{color:var(--text);background:var(--card)}
-.nav-cta{margin-left:8px;background:var(--orange);color:#1a120a !important;font-weight:800 !important}
+.nav-cta{margin-left:8px;background:var(--brand);color:#1a120a !important;font-weight:800 !important}
 .nav-cta:hover{background:var(--orange-bright)}
 @media(max-width:760px){.nav-links a:not(.nav-cta){display:none}.brand strong{font-size:.88rem;white-space:nowrap}.brand span{font-size:.6rem}.brand img{width:38px;height:38px}.nav-cta{white-space:nowrap;padding:9px 14px !important;font-size:.88rem}}
 
@@ -56,20 +58,22 @@ header.site{position:sticky;top:0;z-index:50;background:rgba(19,19,21,.88);backd
 .hero-banner img{width:100%;height:auto;aspect-ratio:3/1;object-fit:cover}
 @media(max-width:640px){.hero-banner img{aspect-ratio:auto}}
 .hero-copy{padding:36px 0 8px;max-width:760px}
-.eyebrow{display:inline-flex;align-items:center;gap:8px;background:var(--orange-dim);color:var(--orange-bright);border:1px solid rgba(224,123,57,.35);font-size:.78rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase;padding:7px 13px;border-radius:999px}
-.eyebrow i{width:7px;height:7px;border-radius:50%;background:var(--orange);display:inline-block}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;background:var(--orange-dim);color:var(--orange-bright);border:1px solid rgba(224,123,57,.35);font-size:.84rem;font-weight:700;letter-spacing:.01em;padding:7px 13px;border-radius:999px}
+.eyebrow i{display:none}
 .hero-copy h1{font-size:clamp(2.3rem,6vw,4rem);font-weight:800;letter-spacing:-.02em;margin:18px 0 14px}
 .hero-copy h1 em{font-style:normal;color:var(--orange)}
 .hero-lead{font-size:clamp(1.02rem,2.4vw,1.22rem);color:var(--muted);max-width:640px}
 .hero-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:48px;padding:12px 22px;border-radius:999px;font-weight:800;font-size:.98rem;text-decoration:none;border:1px solid transparent;cursor:pointer}
-.btn-primary{background:var(--orange);color:#1a120a}
+.btn-primary{background:var(--brand);color:#1a120a}
 .btn-primary:hover{background:var(--orange-bright)}
+.btn:active{transform:translateY(1px)}
+.nav-links a:active{color:var(--orange-bright)}
 .btn-ghost{background:transparent;color:var(--text);border-color:var(--line)}
 .btn-ghost:hover{border-color:var(--orange);color:var(--orange-bright)}
 .hero-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:34px 0 6px}
 .stat{background:var(--card);border:1px solid var(--line-soft);border-radius:var(--radius);padding:18px 16px}
-.stat b{font-family:"Sora",sans-serif;font-size:1.55rem;display:block;line-height:1;color:var(--text)}
+.stat b{font-family:"Sora",sans-serif;font-size:1.55rem;display:block;line-height:1;color:var(--text);font-variant-numeric:tabular-nums}
 .stat b span{color:var(--orange)}
 .stat small{color:var(--muted);font-size:.86rem;display:block;margin-top:7px;line-height:1.4}
 @media(max-width:760px){.hero-stats{grid-template-columns:1fr 1fr}}
@@ -77,7 +81,7 @@ header.site{position:sticky;top:0;z-index:50;background:rgba(19,19,21,.88);backd
 /* Sections */
 section.block{padding:56px 0 8px}
 .sec-head{max-width:680px;margin-bottom:26px}
-.sec-head .kicker{color:var(--orange-bright);font-weight:800;font-size:.8rem;letter-spacing:.16em;text-transform:uppercase}
+.sec-head .kicker{color:var(--orange-bright);font-weight:700;font-size:.92rem;letter-spacing:.01em}
 .sec-head h2{font-size:clamp(1.7rem,4vw,2.4rem);margin:10px 0 10px;letter-spacing:-.01em}
 .sec-head p{color:var(--muted)}
 
@@ -101,7 +105,7 @@ section.block{padding:56px 0 8px}
 /* Team */
 .filter-row{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:20px}
 .chip{min-height:44px;padding:10px 18px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--muted);font:inherit;font-weight:700;font-size:.92rem;cursor:pointer}
-.chip[aria-pressed="true"]{background:var(--orange);border-color:var(--orange);color:#1a120a}
+.chip[aria-pressed="true"]{background:var(--brand);border-color:var(--brand);color:#1a120a}
 .team-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
 @media(max-width:900px){.team-grid{grid-template-columns:1fr 1fr}}
 @media(max-width:560px){.team-grid{grid-template-columns:1fr}}
@@ -112,7 +116,7 @@ section.block{padding:56px 0 8px}
 .member h3{font-size:1.08rem}
 .member .role{color:var(--orange-bright);font-weight:700;font-size:.88rem}
 .member p{color:var(--muted);font-size:.93rem}
-.member .tag{margin-top:auto;padding-top:8px;font-size:.75rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--muted-2)}
+.member .tag{margin-top:auto;padding-top:8px;font-size:.78rem;font-weight:700;letter-spacing:.03em;color:var(--muted-2)}
 .member.lead .tag{color:var(--orange-bright)}
 
 /* Episodes */
@@ -170,7 +174,7 @@ section.block{padding:56px 0 8px}
 .social .arr{margin-top:auto;color:var(--orange-bright);font-weight:800}
 
 /* Footer */
-footer{margin-top:64px;border-top:1px solid var(--line-soft);background:var(--bg-2)}
+footer{margin-top:64px;border-top:1px solid var(--line-soft);background:var(--navy);color:var(--text)}
 .foot{padding:34px 0 40px;display:flex;flex-direction:column;gap:16px}
 .foot-brand{display:flex;align-items:center;gap:12px}
 .foot-brand img{width:38px;height:38px;border-radius:50%}
@@ -225,7 +229,7 @@ header.site.scrolled{background:rgba(15,15,17,.94);box-shadow:0 12px 32px rgba(0
 .ticker{margin-top:38px;border-block:1px solid var(--line-soft);background:var(--bg-2);overflow:hidden;padding:13px 0;-webkit-mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
 .ticker-track{display:flex;width:max-content;animation:tick 30s linear infinite}
 .ticker:hover .ticker-track{animation-play-state:paused}
-.ticker-track span{display:inline-flex;align-items:center;gap:26px;padding-right:26px;font-family:"Sora",sans-serif;font-weight:700;font-size:.86rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);white-space:nowrap}
+.ticker-track span{display:inline-flex;align-items:center;gap:26px;padding-right:26px;font-family:"Sora",sans-serif;font-weight:700;font-size:.86rem;letter-spacing:.03em;color:var(--muted);white-space:nowrap}
 .ticker-track span::after{content:"✦";color:var(--orange);font-size:.8rem}
 @keyframes tick{to{transform:translateX(-50%)}}
 
@@ -239,7 +243,8 @@ header.site.scrolled{background:rgba(15,15,17,.94);box-shadow:0 12px 32px rgba(0
 .spot:hover::before{opacity:1}
 .spot>*{position:relative;z-index:1}
 .pillar,.rule,.member,.ep,.social,.stat,.svc{transition:transform .3s ease,border-color .3s ease,box-shadow .3s ease}
-.pillar:hover,.member:hover,.ep:hover,.social:hover,.stat:hover,.svc:hover{transform:translateY(-5px);border-color:rgba(224,123,57,.5);box-shadow:0 18px 38px rgba(0,0,0,.38)}
+.pillar:hover,.member:hover,.stat:hover,.svc:hover{border-color:rgba(224,123,57,.5);box-shadow:0 18px 38px rgba(0,0,0,.38)}
+.ep:hover,.social:hover{transform:translateY(-5px);border-color:rgba(224,123,57,.5);box-shadow:0 18px 38px rgba(0,0,0,.38)}
 .rule:hover{transform:translateY(-3px);border-color:rgba(224,123,57,.45)}
 .pillar{overflow:hidden}
 .pillar::after{content:"";position:absolute;top:0;left:0;height:3px;width:100%;background:linear-gradient(90deg,var(--orange),var(--orange-bright));transform:scaleX(0);transform-origin:left;transition:transform .45s ease}
@@ -630,7 +635,7 @@ html.js .rv.in{opacity:1;transform:none;filter:none}
       <div class="player">
         <iframe src="https://www.youtube.com/embed/Y9x33wihr6o" title="Contoh video profil tokoh politik — tokoh fiktif — AnnaWorks Studio" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>
       </div>
-      <p class="cap">Video contoh profil untuk tokoh fiktif "Bima Prasetyo" — profil, program, dan visi-misi, lengkap dengan sulih suara dan caption kata-per-kata oleh AnnaWorks Studio.</p>
+      <p class="cap">Video contoh profil untuk tokoh fiktif “Bima Prasetyo” — profil, program, dan visi-misi, lengkap dengan sulih suara dan caption kata-per-kata oleh AnnaWorks Studio.</p>
     </div>
     <div class="showcase wide">
       <h3>Contoh karya: <span>infotainment — bedah biaya iklan video AI</span></h3>

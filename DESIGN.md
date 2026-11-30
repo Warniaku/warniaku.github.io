@@ -1,30 +1,34 @@
 ---
-version: 0.1
-name: AnnaWorks Studio — warniaku.github.io
+version: 0.2
+name: AnnaWorks Studio — annaworksstudio.com
 colors:
-  primary: "#ED7518"   # orange Garis Spark (logo accent)
-  accent: "#E07B39"    # orange caption/highlight family
-  navy: "#0A2054"      # brand navy (logo background, headings)
-  ink: "#14213D"
-  paper: "#FFFFFF"
-  muted: "#5A6B84"
+  primary: "#ED7518"   # brand orange (logo spark) — primary CTA
+  accent: "#E07B39"    # softer orange — highlights, captions family
+  navy: "#0A2054"      # brand navy — logo background, footer surface
+  bg: "#131315"        # site background (dark theme)
+  card: "#1E1E22"      # card surface
+  text: "#F5F1EA"      # body text on dark
+  muted: "#BDB5A9"     # secondary text on dark
 typography:
-  fontFamily: "\"Optimistic AI VF\", system-ui, -apple-system, 'Segoe UI', sans-serif"
-  headlineWeight: 700
+  headings: "\"Sora\", sans-serif"
+  body: "\"Plus Jakarta Sans\", system-ui, sans-serif"
+  headlineWeight: 800
   bodySize: 16px
-  lineHeight: 1.55
+  lineHeight: 1.6
 radius:
   card: 18px
   button: 999px
 spacing:
-  section: 64px
-  cardGap: 20px
+  section: 56px
+  cardGap: 14px
 ---
 
 # AnnaWorks Studio — Design Rules
 
-Rules for warniaku.github.io and any AnnaWorks Studio landing page. Follow these
-before inventing new styles.
+Rules for annaworksstudio.com (GitHub Pages repo: warniaku.github.io) and any
+AnnaWorks Studio landing page. Follow these before inventing new styles.
+Updated 30 Nov 2026 to match the site as it actually ships (dark theme) plus
+the anti-"AI look" polish pass of the same date.
 
 ## Brand
 
@@ -35,16 +39,30 @@ before inventing new styles.
 
 ## Color usage
 
-- Navy `#0A2054` for headers, hero background and footer.
-- Orange `#ED7518` only for calls-to-action, the spark, and one highlight
-  per section. `#E07B39` is the softer sibling for captions/highlights.
-- Body text ink `#14213D` on white; secondary text muted `#5A6B84`.
+- The site is a dark theme: background `#131315`, cards `#1E1E22`,
+  body text `#F5F1EA`, secondary text `#BDB5A9`.
+- Primary CTA (nav button, hero primary button, active filter chip) uses
+  brand orange `#ED7518`. Softer orange `#E07B39` and its bright sibling
+  are for highlights, kickers, numbers and hover accents.
+- Navy `#0A2054` is the footer surface and the logo background. It is not
+  a page background.
 - Never introduce a new hue without updating this file first.
+
+## Typography and the anti-"AI look" rules
+
+- Headings in Sora, body in Plus Jakarta Sans. Headings use
+  `text-wrap: balance`; stat numbers use tabular figures.
+- Labels (eyebrows, kickers, tags, ticker, brand subline) are sentence case
+  with tight letter-spacing. Tracked-out uppercase labels are the single
+  most recognisable template tell — do not reintroduce them.
+- Use typographic quotes (“ ”) in copy, not straight quotes.
 
 ## Layout
 
-- One column, max content width 960px, generous whitespace.
-- Sections separated by 64px; cards have 18px radius and a soft shadow.
+- One column, max content width 1120px, generous whitespace.
+- Sections separated by about 56px; cards have 18px radius.
+- Card hovers are per role: content cards lift, data cards (pillars,
+  members, stats, services) only deepen their border and shadow.
 - Every service section ends with exactly one CTA (email or Telegram).
   The owner's personal WhatsApp number is never published on the site.
 
@@ -58,5 +76,6 @@ before inventing new styles.
 ## Accessibility
 
 - Text contrast at least 4.5:1 against its background.
-- Buttons and links keep a visible focus state.
+- Buttons and links keep a visible focus state; interactive elements have
+  an `:active` state.
 - Videos always carry captions in the video itself.
