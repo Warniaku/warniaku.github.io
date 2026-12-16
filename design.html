@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Design — AnnaWorks Studio</title><meta name="description" content="Logos, thumbnails, posters and consistent icon sets in one style across light and dark.">
+<style>:root{--navy:#06122e;--navy2:#0a2054;--orange:#ed7518;--orange2:#ffb25e;--ink:#f6f8ff;--mut:#b9c4e2;--card:rgba(255,255,255,.065);--line:rgba(255,255,255,.13);--r:22px}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font:100%/1.6 system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink);background:#040b20;min-height:100vh;position:relative;overflow-x:hidden}
+body::before{content:'';position:fixed;inset:-20%;z-index:-1;background:radial-gradient(42% 34% at 18% 22%,rgba(56,130,246,.55),transparent 70%),radial-gradient(38% 30% at 82% 12%,rgba(237,117,24,.42),transparent 70%),radial-gradient(46% 38% at 72% 78%,rgba(124,58,237,.38),transparent 72%),radial-gradient(40% 32% at 22% 84%,rgba(14,165,183,.34),transparent 72%),linear-gradient(160deg,var(--navy2),var(--navy) 55%,#040b20);filter:blur(28px) saturate(125%);animation:alir 26s ease-in-out infinite alternate}
+@keyframes alir{0%{transform:translate3d(-2%,-1%,0) scale(1)}50%{transform:translate3d(2%,2%,0) scale(1.06)}100%{transform:translate3d(-1%,3%,0) scale(1.03)}}
+a{color:inherit}.wrap{max-width:1120px;margin:auto;padding:0 20px}
+header{position:sticky;top:0;z-index:20;background:rgba(6,18,46,.68);backdrop-filter:blur(20px) saturate(180%);-webkit-backdrop-filter:blur(20px) saturate(180%);border-bottom:1px solid var(--line)}
+nav{display:flex;align-items:center;gap:14px;padding:14px 0;flex-wrap:wrap}
+.logo{font-weight:850;letter-spacing:-.02em;font-size:1.12rem;text-decoration:none}.logo b{color:var(--orange2)}
+.links{display:flex;gap:4px;flex-wrap:wrap;margin-inline-start:auto}
+.links a{text-decoration:none;color:var(--mut);padding:8px 11px;border-radius:999px;font-size:.94rem;transition:background .18s,color .18s,transform .1s}
+.links a:hover{background:rgba(255,255,255,.09);color:#fff}.links a[aria-current]{background:rgba(237,117,24,.22);color:#fff}
+.links a:active,.btn:active{transform:scale(.97)}
+select{background:rgba(255,255,255,.09);color:#fff;border:1px solid var(--line);border-radius:999px;padding:8px 10px;font:inherit;font-size:.92rem}select option{color:#111}
+.hero{padding:64px 0 34px}.kicker{color:var(--orange2);font-weight:750;letter-spacing:.14em;text-transform:uppercase;font-size:.78rem}
+h1{font-size:clamp(2.3rem,6vw,4.2rem);line-height:1.04;letter-spacing:-.025em;margin:.35em 0 .3em;max-width:14em}
+h2{font-size:clamp(1.6rem,3.6vw,2.4rem);line-height:1.12;letter-spacing:-.02em;margin:0 0 .4em}
+.lead{color:var(--mut);font-size:1.14rem;max-width:44em}
+.btn{display:inline-block;background:linear-gradient(135deg,var(--orange),#ff9a3d);color:#1d0f02;font-weight:800;text-decoration:none;padding:13px 22px;border-radius:999px;transition:transform .1s,filter .18s}
+.btn:hover{filter:brightness(1.07)}.btn.ghost{background:rgba(255,255,255,.08);color:#fff;border:1px solid var(--line)}
+.cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:26px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px;margin:36px 0 8px}
+.stat,.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:22px;box-shadow:0 18px 44px rgba(0,0,0,.28)}
+.stat strong{font-size:1.9rem;display:block;letter-spacing:-.02em}.stat span,.card p{color:var(--mut)}
+section{padding:46px 0 8px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px;margin-top:22px}
+.card h3{margin:.2em 0 .35em;font-size:1.18rem}.price{font-size:1.5rem;font-weight:850;letter-spacing:-.02em}.price small{font-size:.9rem;color:var(--mut);font-weight:600}
+.ico{width:40px;height:40px;border-radius:12px;background:rgba(237,117,24,.18);display:grid;place-items:center;color:var(--orange2)}
+.ico svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.quote{font-size:clamp(1.12rem,2.4vw,1.4rem);line-height:1.55;margin:0}.who{color:var(--orange2);font-weight:750;margin-top:14px}
+.note{color:var(--mut);font-size:.94rem}.tag{display:inline-block;border:1px solid var(--line);border-radius:999px;padding:3px 10px;color:var(--mut);font-size:.82rem;margin:0 4px 6px 0}
+ul.clean{color:var(--mut);padding-inline-start:1.2em}ul.clean li{margin:.35em 0}
+footer{margin-top:64px;border-top:1px solid var(--line);padding:28px 0 42px;color:var(--mut)}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}body::before{animation:none}}
+@media (prefers-reduced-transparency:reduce){header{background:var(--navy);backdrop-filter:none}}</style></head><body>
+<header><div class="wrap"><nav>
+<a class="logo" href="index.html">AnnaWorks <b>Studio</b></a>
+<div class="links"><a href="index.html">Home</a><a href="video.html" data-i="video">Video</a><a href="design.html" data-i="design" aria-current="page">Design</a><a href="web-apps.html" data-i="web">Web & Apps</a><a href="airdrop.html" data-i="airdrop">Airdrop</a><a href="about.html" data-i="about">About</a></div>
+<select id="lang" aria-label="Language"><option value="en">English</option><option value="zh">中文</option><option value="hi">हिन्दी</option><option value="es">Español</option><option value="fr">Français</option><option value="ar">العربية</option><option value="pt">Português</option><option value="ru">Русский</option><option value="id">Indonesia</option></select>
+</nav></div></header>
+<main class="wrap">
+<div class="hero"><div class="kicker" data-i="kicker">Video · Design · Web &amp; Apps</div>
+<h1 data-i="designH">Design</h1>
+<p class="lead">Logos, thumbnails, posters and consistent icon sets — one style across light and dark, checked at real sizes before delivery.</p>
+<div class="cta"><a class="btn" href="mailto:annaworksstudio@gmail.com" data-i="start">Start with a small paid trial</a></div></div>
+<section><h2 data-i="priceH">Prices</h2><div class="grid">
+<div class="card"><div class="ico"><svg viewBox="0 0 24 24"><path d="M12 19l7-7 3 3-7 7-3-3z"/><path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5z"/><path d="M2 2l7.586 7.586"/><circle cx="11" cy="11" r="2"/></svg></div><h3>Logo</h3><div class="price">$80–150</div><p>Clean vector mark with usage basics: colour, clear space, minimum size.</p></div>
+<div class="card"><div class="ico"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="8" height="8" rx="2"/><rect x="13" y="3" width="8" height="8" rx="2"/><rect x="3" y="13" width="8" height="8" rx="2"/><rect x="13" y="13" width="8" height="8" rx="2"/></svg></div><h3>Design work</h3><div class="price">$20–30 <small>/ hour</small></div><p>Thumbnails, posters, social graphics and icon sets.</p></div>
+<div class="card"><div class="ico"><svg viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 4.5-3.2 7.6-8 9-4.8-1.4-8-4.5-8-9V6z"/><path d="m9 12 2 2 4-4"/></svg></div><h3>Print-ready files</h3><div class="price">quoted <small>by size</small></div><p>Exact dimensions, ratio, bleed and text-safe area locked before design starts.</p></div>
+</div>
+<p class="note">How we work: small paid trial first, 50% upfront by PayPal, watermarked preview, clean final files after payment. One revision round included.</p></section></main>
+<footer><div class="wrap">© 2026 AnnaWorks Studio — Bitung, Indonesia · <a href="https://annaworksstudio.com">annaworksstudio.com</a> · Proof, not promises.</div></footer>
+<script>const T={
+en:{video:"Video",design:"Design",web:"Web & Apps",airdrop:"Airdrop",about:"About",kicker:"Video · Design · Web & Apps",h1:"Proof, not promises.",lead:"We make AI-assisted video ads, short-form edits, design, websites and apps — and every deliverable passes a manual quality gate before it ships: dialogue, character, sound and joins, checked one by one.",start:"Start with a small paid trial",proofBtn:"See the proof",proofH:"Client testimonial",videoH:"Video",designH:"Design",webH:"Web & Apps",airdropH:"Airdrop",aboutH:"About",contactH:"Contact",priceH:"Prices"},
+id:{video:"Video",design:"Desain",web:"Web & Aplikasi",airdrop:"Airdrop",about:"Tentang",kicker:"Video · Desain · Web & Aplikasi",h1:"Bukti, bukan janji.",lead:"Kami membuat iklan video berbantuan AI, edit video pendek, desain, situs, dan aplikasi — setiap hasil melewati gerbang mutu manual sebelum dikirim.",start:"Mulai dengan uji berbayar kecil",proofBtn:"Lihat buktinya",proofH:"Testimoni klien",videoH:"Video",designH:"Desain",webH:"Web & Aplikasi",airdropH:"Airdrop",aboutH:"Tentang",contactH:"Kontak",priceH:"Harga"},
+es:{video:"Video",design:"Diseño",web:"Web y apps",airdrop:"Airdrop",about:"Nosotros",kicker:"Video · Diseño · Web y apps",h1:"Pruebas, no promesas.",lead:"Creamos anuncios en video con IA, edición corta, diseño, sitios web y apps. Cada entrega pasa un control de calidad manual.",start:"Empezar con una prueba pagada",proofBtn:"Ver la prueba",proofH:"Testimonio de cliente",videoH:"Video",designH:"Diseño",webH:"Web y apps",airdropH:"Airdrop",aboutH:"Nosotros",contactH:"Contacto",priceH:"Precios"},
+zh:{video:"视频",design:"设计",web:"网站与应用",airdrop:"空投",about:"关于",kicker:"视频 · 设计 · 网站与应用",h1:"用证据，不靠承诺。",lead:"我们制作 AI 辅助视频广告、短视频剪辑、设计、网站和应用。每一份交付都经过人工质量检查。",start:"从一个小型付费试单开始",proofBtn:"查看证据",proofH:"客户评价",videoH:"视频",designH:"设计",webH:"网站与应用",airdropH:"空投",aboutH:"关于",contactH:"联系",priceH:"价格"},
+hi:{video:"वीडियो",design:"डिज़ाइन",web:"वेब और ऐप्स",airdrop:"एयरड्रॉप",about:"हमारे बारे में",kicker:"वीडियो · डिज़ाइन · वेब और ऐप्स",h1:"सबूत, वादे नहीं।",lead:"हम AI-सहायता वाले वीडियो विज्ञापन, शॉर्ट-फॉर्म एडिट, डिज़ाइन, वेबसाइट और ऐप्स बनाते हैं।",start:"छोटे पेड ट्रायल से शुरू करें",proofBtn:"सबूत देखें",proofH:"ग्राहक प्रशंसापत्र",videoH:"वीडियो",designH:"डिज़ाइन",webH:"वेब और ऐप्स",airdropH:"एयरड्रॉप",aboutH:"हमारे बारे में",contactH:"संपर्क",priceH:"कीमतें"},
+fr:{video:"Vidéo",design:"Design",web:"Web et apps",airdrop:"Airdrop",about:"À propos",kicker:"Vidéo · Design · Web et apps",h1:"Des preuves, pas des promesses.",lead:"Nous créons des publicités vidéo assistées par IA, du montage court, du design, des sites et des apps.",start:"Commencer par un petit essai payé",proofBtn:"Voir les preuves",proofH:"Témoignage client",videoH:"Vidéo",designH:"Design",webH:"Web et apps",airdropH:"Airdrop",aboutH:"À propos",contactH:"Contact",priceH:"Tarifs"},
+ar:{video:"فيديو",design:"تصميم",web:"الويب والتطبيقات",airdrop:"إيردروب",about:"من نحن",kicker:"فيديو · تصميم · ويب وتطبيقات",h1:"الدليل، لا الوعود.",lead:"نصنع إعلانات فيديو بمساعدة الذكاء الاصطناعي ومونتاجًا قصيرًا وتصميمًا ومواقع وتطبيقات.",start:"ابدأ بتجربة مدفوعة صغيرة",proofBtn:"شاهد الدليل",proofH:"شهادة عميل",videoH:"فيديو",designH:"تصميم",webH:"الويب والتطبيقات",airdropH:"إيردروب",aboutH:"من نحن",contactH:"اتصل بنا",priceH:"الأسعار"},
+pt:{video:"Vídeo",design:"Design",web:"Web e apps",airdrop:"Airdrop",about:"Sobre",kicker:"Vídeo · Design · Web e apps",h1:"Provas, não promessas.",lead:"Criamos anúncios em vídeo com IA, edição curta, design, sites e apps.",start:"Começar com um teste pago",proofBtn:"Ver as provas",proofH:"Depoimento de cliente",videoH:"Vídeo",designH:"Design",webH:"Web e apps",airdropH:"Airdrop",aboutH:"Sobre",contactH:"Contato",priceH:"Preços"},
+ru:{video:"Видео",design:"Дизайн",web:"Веб и приложения",airdrop:"Аирдроп",about:"О нас",kicker:"Видео · Дизайн · Веб и приложения",h1:"Доказательства, а не обещания.",lead:"Мы делаем видеообъявления с помощью ИИ, короткий монтаж, дизайн, сайты и приложения.",start:"Начать с небольшого платного теста",proofBtn:"Смотреть доказательства",proofH:"Отзыв клиента",videoH:"Видео",designH:"Дизайн",webH:"Веб и приложения",airdropH:"Аирдроп",aboutH:"О нас",contactH:"Контакт",priceH:"Цены"}};
+const sel=document.getElementById('lang');
+function applyLang(v){const d=T[v]||T.en;document.documentElement.lang=v;document.documentElement.dir=v==='ar'?'rtl':'ltr';
+document.querySelectorAll('[data-i]').forEach(el=>{const k=el.dataset.i;if(d[k])el.textContent=d[k]});
+try{localStorage.setItem('aws-lang',v)}catch(e){}}
+sel.addEventListener('change',()=>applyLang(sel.value));
+try{const s=localStorage.getItem('aws-lang');if(s&&T[s]){sel.value=s;applyLang(s)}}catch(e){}</script></body></html>
