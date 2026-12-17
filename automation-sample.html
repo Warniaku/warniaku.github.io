@@ -1,0 +1,141 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Inbox Automator — AI &amp; data automation (studio sample)</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:linear-gradient(160deg,#040B20,#0A2054 55%,#123);color:#F6F8FF;min-height:100vh}
+main{max-width:980px;margin:0 auto;padding:40px 20px 60px}
+.chip{display:inline-block;background:#FF9A3D;color:#1D0F02;font-weight:700;font-size:12px;letter-spacing:.08em;padding:4px 10px;border-radius:999px}
+h1{font-size:40px;line-height:1.1;margin:14px 0 8px}h1 em{color:#FFB25E;font-style:normal}
+.sub{color:#B9C4E2;font-size:17px;line-height:1.55;max-width:680px}
+.flow{display:flex;flex-wrap:wrap;gap:8px;margin:22px 0}
+.flow span{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);border-radius:999px;padding:8px 14px;font-size:14px;color:#B9C4E2;transition:.3s}
+.flow span.on{background:#FF9A3D;color:#1D0F02;font-weight:700;border-color:#FF9A3D}
+.card{background:rgba(255,255,255,.065);border:1px solid rgba(255,255,255,.13);border-radius:22px;padding:24px;margin-top:22px}
+button{background:linear-gradient(90deg,#ED7518,#FF9A3D);color:#1D0F02;border:0;border-radius:14px;padding:14px 22px;font-size:16px;font-weight:800;cursor:pointer}
+button.ghost{background:transparent;color:#FFB25E;border:1px solid rgba(255,178,94,.5)}
+button:disabled{opacity:.45;cursor:not-allowed}
+.row{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+input{padding:13px 15px;border-radius:14px;border:1px solid rgba(255,255,255,.25);background:#06122E;color:#F6F8FF;font-size:15px}
+#nama{width:150px}#pesan{flex:1;min-width:220px}
+.stats{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.stat{background:rgba(56,189,248,.12);border:1px solid rgba(56,189,248,.35);border-radius:16px;padding:12px 16px;font-size:14px;color:#B9C4E2}
+.stat b{display:block;font-size:24px;color:#F6F8FF}
+table{width:100%;border-collapse:collapse;margin-top:18px;font-size:14px}
+th,td{text-align:left;padding:10px 8px;border-bottom:1px solid rgba(255,255,255,.1);vertical-align:top}
+th{color:#FFB25E}.msg{color:#B9C4E2;max-width:300px}
+.tag{display:inline-block;padding:2px 9px;border-radius:999px;font-size:12px;font-weight:700;background:rgba(255,255,255,.12)}
+.High{background:rgba(248,113,113,.25);color:#FCA5A5}.Medium{background:rgba(255,178,94,.22);color:#FFB25E}.Low{background:rgba(74,222,128,.18);color:#86EFAC}
+.note{font-size:13px;color:#8fa0c8;margin-top:14px;line-height:1.55}
+.wrap{overflow-x:auto}
+@media(max-width:640px){h1{font-size:32px}.msg{max-width:170px}}
+</style></head><body><main>
+<span class="chip">STUDIO SAMPLE — FICTIONAL DATA, RUNS IN YOUR BROWSER</span>
+<h1>Inbox <em>Automator</em></h1>
+<p class="sub">Twelve customer messages arrive at a small shop. One automation cleans them, classifies intent, scores priority, routes each to the right person, drafts the reply, and logs everything. Press run — it really processes the data below, and you can add your own message.</p>
+
+<div class="flow" id="flow">
+<span>1 · Trigger: new message</span><span>2 · Clean data</span><span>3 · Classify intent</span><span>4 · Score priority</span><span>5 · Route to team</span><span>6 · Draft reply</span><span>7 · Log + summary</span>
+</div>
+
+<section class="card">
+<button id="run">▶ Run automation on 12 sample messages</button>
+<div class="row">
+<input id="nama" placeholder="Your name" maxlength="30">
+<input id="pesan" placeholder="Try your own message, e.g. Mau pesan 3, berapa harganya?" maxlength="200">
+<button class="ghost" id="add">Add + process</button>
+<button class="ghost" id="csv" disabled>Download result CSV</button>
+</div>
+<div class="stats" id="stats"></div>
+<div class="wrap"><table id="tbl" hidden><thead><tr><th>#</th><th>Message</th><th>Category</th><th>Priority</th><th>Route</th><th>Draft reply</th></tr></thead><tbody></tbody></table></div>
+<p class="note">Honest note: classification here is a transparent keyword-rule engine running 100% in your browser — no paid AI account, nothing is sent or stored. In production the same flow connects to WhatsApp, email, or a form (n8n / Make / own webhook) and the classify step can be swapped for a language model. A matching Python version processes a CSV file the same way.</p>
+</section>
+</main>
+<script>
+const SAMPLE=[
+[1,"Rina","Halo, saya mau pesan 2 botol kopi susu untuk besok pagi"],
+[2,"Budi","Berapa harga paket reseller kalau ambil 50 pcs?"],
+[3,"Sari","Pesanan saya kemarin rusak, botolnya pecah. Tolong refund ya"],
+[4,"Andi","Apakah bisa kirim ke Manado? Ongkirnya berapa?"],
+[5,"Dewi","WINNER!! Claim your free crypto prize now, click this link"],
+[6,"Rudi","Saya mau order 10 dus untuk acara kantor minggu depan"],
+[7,"Maya","Aplikasi kasirnya error, tidak bisa login sejak pagi, urgent"],
+[8,"Joko","Bisa kerja sama titip jual di kafe kami? Kami punya 3 cabang"],
+[9,"Lina","Stok varian gula aren masih ada? Mau beli 5"],
+[10,"Agus","Sudah 3 hari paket belum sampai, kecewa sekali"],
+[11,"Tini","Tolong kirim katalog dan daftar harga terbaru"],
+[12,"Bambang","Cara reset password akun saya bagaimana?"]];
+const RULES=[
+["Spam",["winner","free crypto","claim your","click this link","hadiah gratis"]],
+["Complaint",["rusak","pecah","refund","kecewa","belum sampai","komplain","salah kirim"]],
+["Support",["error","tidak bisa login","reset password","bagaimana cara","cara reset"]],
+["Partnership",["kerja sama","titip jual","reseller","cabang","distributor"]],
+["Order",["pesan","order","mau beli","beli ","ambil "]],
+["Price question",["berapa harga","harga","ongkir","katalog","daftar harga","stok"]]];
+const ROUTE={Order:"Sales","Price question":"Sales",Complaint:"Owner",Support:"Support",Partnership:"Owner",Spam:"Archive",Other:"Support"};
+const DRAFT={
+Order:"Halo {n}, terima kasih! Pesanan dicatat, kami konfirmasi stok dan totalnya sebentar lagi.",
+"Price question":"Halo {n}, terima kasih sudah bertanya. Daftar harga terbaru kami kirim sekarang.",
+Complaint:"Halo {n}, mohon maaf atas kendalanya. Kasus ini diteruskan ke pemilik, kami selesaikan hari ini.",
+Support:"Halo {n}, terima kasih laporannya. Tim support memeriksa sekarang dan membalas di sini.",
+Partnership:"Halo {n}, terima kasih minat kerja samanya. Pemilik akan menghubungi untuk detailnya.",
+Spam:"(diarsipkan otomatis, tidak dibalas)",
+Other:"Halo {n}, terima kasih pesannya. Kami balas sebentar lagi."};
+const URGENT=["urgent","segera","rusak","pecah","refund","error","kecewa"];
+let results=[];
+function classify(text){
+ const t=" "+text.toLowerCase().replace(/\s+/g," ").trim()+" ";
+ let label="Other";
+ for(const [l,keys] of RULES){ if(keys.some(k=>t.includes(k))){label=l;break;} }
+ let score=30;
+ if(label==="Complaint"||label==="Support")score+=40;
+ if(label==="Order")score+=25;
+ if(URGENT.some(u=>t.includes(u)))score+=25;
+ if(label==="Spam")score=0;
+ const prio=score>=70?"High":score>=45?"Medium":"Low";
+ return{label,score:Math.min(score,100),prio};
+}
+function esc(s){return s.replace(/&/g,"&amp;").replace(/</g,"&lt;");}
+function process(rows){
+ results=rows.map(([id,nama,pesan])=>{const c=classify(pesan);
+  return{id,nama,pesan,...c,rute:ROUTE[c.label],draf:DRAFT[c.label].replace("{n}",nama)};});
+ render();
+}
+function render(){
+ const tb=document.querySelector("#tbl tbody");
+ tb.innerHTML=results.map(r=>`<tr><td>${r.id}</td><td class="msg"><b>${esc(r.nama)}</b> — ${esc(r.pesan)}</td><td><span class="tag">${r.label}</span></td><td><span class="tag ${r.prio}">${r.prio} · ${r.score}</span></td><td>${r.rute}</td><td class="msg">${esc(r.draf)}</td></tr>`).join("");
+ document.getElementById("tbl").hidden=false;
+ const count=k=>results.reduce((a,r)=>(a[r[k]]=(a[r[k]]||0)+1,a),{});
+ const cat=count("label"),prio=count("prio"),rute=count("rute");
+ const stat=(v,l)=>`<div class="stat"><b>${v}</b>${l}</div>`;
+ document.getElementById("stats").innerHTML=
+  stat(results.length,"messages processed")+
+  stat(prio.High||0,"high priority — handle first")+
+  stat(cat.Order||0,"orders → Sales")+
+  stat(cat.Complaint||0,"complaints → Owner")+
+  stat(cat.Spam||0,"spam archived, never answered")+
+  stat(Object.entries(rute).map(([k,v])=>k+" "+v).join(" · "),"routing summary");
+ document.getElementById("csv").disabled=false;
+}
+document.getElementById("run").addEventListener("click",async e=>{
+ e.target.disabled=true;
+ const steps=document.querySelectorAll("#flow span");
+ for(const s of steps){s.classList.add("on");await new Promise(r=>setTimeout(r,220));}
+ process(SAMPLE);
+ e.target.disabled=false;e.target.textContent="▶ Run again";
+});
+document.getElementById("add").addEventListener("click",()=>{
+ const nama=document.getElementById("nama").value.trim()||"Tamu";
+ const pesan=document.getElementById("pesan").value.trim();
+ if(!pesan){document.getElementById("pesan").focus();return;}
+ const base=results.length?results.map(r=>[r.id,r.nama,r.pesan]):SAMPLE;
+ process([...base,[base.length+1,nama,pesan]]);
+ document.getElementById("pesan").value="";
+});
+document.getElementById("csv").addEventListener("click",()=>{
+ const q=s=>'"'+String(s).replace(/"/g,'""')+'"';
+ const csv="id,nama,pesan,kategori,skor,prioritas,rute,draf_balasan\n"+
+  results.map(r=>[r.id,r.nama,r.pesan,r.label,r.score,r.prio,r.rute,r.draf].map(q).join(",")).join("\n");
+ const a=document.createElement("a");
+ a.href=URL.createObjectURL(new Blob([csv],{type:"text/csv"}));
+ a.download="hasil-otomasi.csv";a.click();URL.revokeObjectURL(a.href);
+});
+</script></body></html>
