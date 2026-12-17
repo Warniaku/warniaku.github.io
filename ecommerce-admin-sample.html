@@ -1,0 +1,69 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>E-commerce admin support — ArusHome (studio sample)</title>
+<meta name="description" content="Sample e-commerce administrative support dashboard with fictional inbox, calendar, spreadsheet, CRM, SOP and product data. Studio sample, not client work.">
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,'Segoe UI',sans-serif;background:linear-gradient(160deg,#0A2054,#06122E 55%,#040B20);color:#F6F8FF;line-height:1.55}
+.wrap{max-width:1100px;margin:auto;padding:40px 20px 64px}.chip{display:inline-block;background:linear-gradient(135deg,#ED7518,#FF9A3D);color:#1D0F02;font-weight:800;border-radius:999px;padding:6px 14px;font-size:13px;letter-spacing:.06em}
+h1{font-size:clamp(30px,5vw,50px);line-height:1.12;margin:18px 0 10px}h2{margin-top:42px}.lead{color:#B9C4E2;max-width:820px;font-size:18px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}.card{background:rgba(255,255,255,.065);border:1px solid rgba(255,255,255,.13);border-radius:22px;padding:20px}
+.card h3{margin:4px 0 8px}.card p,.card li{color:#B9C4E2}.card strong,.num{color:#FFB25E}.num{font-size:34px;font-weight:800;line-height:1}
+table{width:100%;border-collapse:collapse;background:rgba(255,255,255,.05);border-radius:16px;overflow:hidden}th,td{text-align:left;padding:11px 13px;border-bottom:1px solid rgba(255,255,255,.1);vertical-align:top}th{color:#FFB25E}
+.pill{display:inline-block;border:1px solid rgba(255,178,94,.55);color:#FFB25E;border-radius:999px;padding:1px 9px;font-size:13px;white-space:nowrap}
+.note{border-left:4px solid #ED7518;padding:12px 16px;background:rgba(237,117,24,.12);border-radius:12px}
+ol li{margin:7px 0;color:#DCE5FF}a{color:#FFB25E}footer{color:#B9C4E2;margin-top:48px;font-size:14px}
+@media(max-width:640px){table{font-size:13px}th,td{padding:8px}}
+</style></head><body><main class="wrap">
+<span class="chip">STUDIO SAMPLE — NOT CLIENT WORK</span>
+<h1>E-commerce admin support, kept tidy every day</h1>
+<p class="lead">A fictional home-goods store, <strong>ArusHome</strong>, shows how AnnaWorks Studio organises the recurring admin behind an online shop: inbox, calendar, spreadsheets, CRM records, SOPs and product information. Every name, order and number on this page is fictional sample data.</p>
+
+<div class="grid">
+<div class="card"><div class="num">18</div><h3>Inbox cleared</h3><p>12 answered, 4 drafted for owner approval, 2 flagged urgent. Nothing sent without approval.</p></div>
+<div class="card"><div class="num">9</div><h3>Calendar items</h3><p>Supplier calls, restock checks and follow-ups scheduled with owners and deadlines.</p></div>
+<div class="card"><div class="num">42</div><h3>Product rows checked</h3><p>Titles, sizes, stock notes and description fields kept consistent in one sheet.</p></div>
+<div class="card"><div class="num">6</div><h3>CRM follow-ups</h3><p>Records updated, next step and date written down, no customer left hanging.</p></div>
+</div>
+
+<h2>Inbox triage</h2>
+<table><tr><th>Message</th><th>Category</th><th>Action</th><th>Status</th></tr>
+<tr><td>“Where is my parcel?” — fictional order AH-1042</td><td>Delivery</td><td>Tracking checked, reply drafted</td><td><span class="pill">Owner approval</span></td></tr>
+<tr><td>Supplier invoice for bamboo trays</td><td>Supplier</td><td>Filed, amount entered in sheet</td><td><span class="pill">Done</span></td></tr>
+<tr><td>Wholesale price question</td><td>Sales lead</td><td>Added to CRM, follow-up Friday</td><td><span class="pill">Scheduled</span></td></tr>
+<tr><td>Damaged item photo received</td><td>Support</td><td>Flagged urgent with photo attached</td><td><span class="pill">Urgent</span></td></tr></table>
+
+<h2>Week calendar</h2>
+<table><tr><th>Day</th><th>Task</th><th>Owner</th></tr>
+<tr><td>Monday</td><td>Inbox zero, weekend orders checked</td><td>Admin</td></tr>
+<tr><td>Tuesday</td><td>Supplier follow-ups and invoice filing</td><td>Admin</td></tr>
+<tr><td>Wednesday</td><td>Product sheet cleanup, stock notes</td><td>Admin</td></tr>
+<tr><td>Thursday</td><td>CRM follow-ups, wholesale leads</td><td>Admin</td></tr>
+<tr><td>Friday</td><td>Weekly report: done, pending, needs attention</td><td>Admin → Owner</td></tr></table>
+
+<h2>Product spreadsheet</h2>
+<table><tr><th>SKU</th><th>Product</th><th>Stock note</th><th>Description status</th></tr>
+<tr><td>AH-TR01</td><td>Bamboo serving tray</td><td>24 units, reorder at 10</td><td>Checked</td></tr>
+<tr><td>AH-LP02</td><td>Rattan table lamp</td><td>8 units, supplier asked</td><td>Size field fixed</td></tr>
+<tr><td>AH-BS03</td><td>Woven storage basket</td><td>31 units</td><td>Photos renamed</td></tr>
+<tr><td>AH-CU04</td><td>Stoneware cup set</td><td>0 units, waitlist open</td><td>Marked sold out</td></tr></table>
+
+<h2>CRM follow-ups</h2>
+<div class="grid">
+<div class="card"><h3>Cafe owner, fictional</h3><p>Asked wholesale tray pricing. <strong>Next:</strong> send price list Friday.</p></div>
+<div class="card"><h3>Hotel buyer, fictional</h3><p>Waiting on lamp dimensions. <strong>Next:</strong> reply with size sheet.</p></div>
+<div class="card"><h3>Repeat customer, fictional</h3><p>Basket delivered, happy. <strong>Next:</strong> thank-you note, no spam.</p></div>
+</div>
+
+<h2>SOP: daily admin routine</h2>
+<ol>
+<li>Open inbox, sort into delivery, supplier, sales lead, support, urgent.</li>
+<li>Draft replies in the owner’s voice. Owner approves before sending.</li>
+<li>Enter invoices and stock notes in the spreadsheet the same day.</li>
+<li>Update CRM after every customer contact: what happened, next step, date.</li>
+<li>Check product rows for missing sizes, prices and sold-out marks.</li>
+<li>End the week with a short report: completed, pending, needs attention.</li>
+</ol>
+
+<div class="note"><strong>Honest note:</strong> this sample proves administrative organisation — inbox, calendar, spreadsheets, CRM, SOPs and product information. It is <strong>not</strong> Amazon Seller Central experience, and we do not claim PPC campaign or product-launch management. We learn a client’s existing workflow, follow written procedures, and report progress regularly.</div>
+
+<footer>AnnaWorks Studio · <a href="https://annaworksstudio.com/web-apps.html">Back to Web &amp; Apps</a> · Studio sample with fictional data, not client work.</footer>
+</main></body></html>
