@@ -1,0 +1,48 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Proof Letter — newsletter opt-in (studio sample)</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:linear-gradient(160deg,#040B20,#0A2054 55%,#123);color:#F6F8FF;min-height:100vh}
+main{max-width:880px;margin:0 auto;padding:40px 20px 60px}
+.chip{display:inline-block;background:#FF9A3D;color:#1D0F02;font-weight:700;font-size:12px;letter-spacing:.08em;padding:4px 10px;border-radius:999px}
+h1{font-size:40px;line-height:1.1;margin:14px 0 8px}h1 em{color:#FFB25E;font-style:normal}
+.sub{color:#B9C4E2;font-size:17px;line-height:1.55;max-width:620px}
+.card{background:rgba(255,255,255,.065);border:1px solid rgba(255,255,255,.13);border-radius:22px;padding:24px;margin-top:26px}
+label{display:block;font-weight:600;margin-bottom:8px}
+input[type=email]{width:100%;padding:14px 16px;border-radius:14px;border:1px solid rgba(255,255,255,.25);background:#06122E;color:#F6F8FF;font-size:16px}
+.consent{display:flex;gap:10px;align-items:flex-start;margin:16px 0;color:#B9C4E2;font-size:14px;line-height:1.5}
+button{background:linear-gradient(90deg,#ED7518,#FF9A3D);color:#1D0F02;border:0;border-radius:14px;padding:14px 22px;font-size:16px;font-weight:800;cursor:pointer;width:100%}
+button:disabled{opacity:.45;cursor:not-allowed}
+.note{font-size:13px;color:#8fa0c8;margin-top:12px;line-height:1.5}
+#status{display:none;margin-top:16px;padding:14px 16px;border-radius:14px;background:rgba(56,189,248,.14);border:1px solid rgba(56,189,248,.4);line-height:1.55}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;margin-top:26px}
+.step{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);border-radius:18px;padding:18px}
+.step b{color:#FFB25E}.step p{color:#B9C4E2;line-height:1.55;font-size:14px}
+a{color:#FFB25E}
+</style></head><body><main>
+<span class="chip">STUDIO SAMPLE — DEMO, NO REAL SIGN-UP</span>
+<h1>The Proof <em>Letter</em></h1>
+<p class="sub">One short email a week for small sellers: one real proof piece, one practical tip, no spam. You join only if you ask — and you confirm twice before anything is sent.</p>
+
+<section class="card" aria-label="Subscribe form demo">
+<label for="email">Email address</label>
+<input id="email" type="email" placeholder="you@example.com" autocomplete="email">
+<label class="consent"><input id="agree" type="checkbox">
+<span>Yes, send me The Proof Letter once a week. I can unsubscribe in one click in every email. My address is never sold or shared.</span></label>
+<button id="join" disabled>Subscribe — confirm by email</button>
+<div id="status" role="status"></div>
+<p class="note">Demo form: nothing is collected, stored, or sent from this page. In production the form connects to a free-tier email provider with double opt-in, an unsubscribe link in every issue, and the sender's real name and address in the footer.</p>
+</section>
+
+<div class="steps">
+<div class="step"><b>1 · You ask</b><p>The form only works with the consent box ticked. No pre-ticked boxes, no bought lists, no cold email.</p></div>
+<div class="step"><b>2 · You confirm</b><p>A confirmation email arrives first. Nothing is sent until the link inside it is clicked (double opt-in).</p></div>
+<div class="step"><b>3 · Welcome + weekly</b><p>See the <a href="newsletter-welcome.html">welcome email</a> and <a href="newsletter-issue-01.html">issue No. 1</a>. Every email carries a one-click unsubscribe.</p></div>
+</div>
+</main>
+<script>
+const email=document.getElementById('email'),agree=document.getElementById('agree'),join=document.getElementById('join'),status=document.getElementById('status');
+function check(){join.disabled=!(agree.checked&&/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email.value));}
+email.addEventListener('input',check);agree.addEventListener('change',check);
+join.addEventListener('click',()=>{status.style.display='block';
+status.innerHTML='<b>Almost there.</b> In the live version a confirmation email would now go to <b>'+email.value.replace(/</g,'&lt;')+'</b>. Click the link inside it and you are in. (Demo: no email was sent and nothing was stored.)';});
+</script></body></html>
