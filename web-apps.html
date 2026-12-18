@@ -80,4 +80,30 @@ function applyLang(v){const d=T[v]||T.en;document.documentElement.lang=v;documen
 document.querySelectorAll('[data-i]').forEach(el=>{const k=el.dataset.i;if(d[k])el.textContent=d[k]});
 try{localStorage.setItem('aws-lang',v)}catch(e){}}
 sel.addEventListener('change',()=>applyLang(sel.value));
-try{const s=localStorage.getItem('aws-lang');if(s&&T[s]){sel.value=s;applyLang(s)}}catch(e){}</script></body></html>
+try{const s=localStorage.getItem('aws-lang');if(s&&T[s]){sel.value=s;applyLang(s)}}catch(e){}</script>
+<div id="anna-ai" style="position:fixed;right:16px;bottom:16px;z-index:9999;font-family:system-ui,sans-serif">
+<button id="anna-ai-btn" style="background:#0A2054;color:#fff;border:2px solid #ED7518;border-radius:999px;padding:12px 18px;font-weight:700;cursor:pointer;box-shadow:0 8px 24px rgba(0,0,0,.35)">Ask Anna AI</button>
+<div id="anna-ai-box" style="display:none;width:min(340px,90vw);background:#fff;color:#14213d;border-radius:16px;box-shadow:0 16px 40px rgba(0,0,0,.35);overflow:hidden;margin-bottom:10px">
+<div style="background:#0A2054;color:#fff;padding:14px"><b>Anna AI Assistant</b><br><small>Proof, not promises. Ask about services and prices.</small></div>
+<div id="anna-ai-log" style="padding:14px;max-height:300px;overflow:auto;font-size:14px;line-height:1.5">Hi, I am Anna, the studio assistant. Ask me about video, design, manga, interior concepts, websites or prices.</div>
+<div style="display:flex;gap:8px;padding:12px;border-top:1px solid #ddd"><input id="anna-ai-in" placeholder="Type your question" style="flex:1;padding:10px;border:1px solid #bbb;border-radius:10px"><button id="anna-ai-send" style="background:#ED7518;color:#fff;border:0;border-radius:10px;padding:10px 14px;font-weight:700;cursor:pointer">Send</button></div>
+<a href="https://wa.me/6281242779577" target="_blank" rel="noopener" style="display:block;text-align:center;padding:12px;background:#25D366;color:#fff;font-weight:700;text-decoration:none">Chat on WhatsApp</a>
+</div></div>
+<img src="https://hits.seeyoufarm.com/api/count/incr/badge.svg?url=https%3A%2F%2Fannaworksstudio.com&count_bg=%230A2054&title_bg=%23ED7518&icon=&title=visitors&edge_flat=false" alt="" style="position:fixed;left:12px;bottom:12px;z-index:9998;opacity:.92">
+<script>
+(function(){var b=document.getElementById('anna-ai-btn'),x=document.getElementById('anna-ai-box'),l=document.getElementById('anna-ai-log'),i=document.getElementById('anna-ai-in'),s=document.getElementById('anna-ai-send');
+b.onclick=function(){x.style.display=x.style.display==='none'?'block':'none';i.focus()};
+function ans(q){q=q.toLowerCase();
+if(q.includes('price')||q.includes('cost')||q.includes('harga'))return 'Short video from $40. Logo $80-150. Design $20-30/hour. Landing page or sample store $299-499. Manga page $15. Final quote after brief.';
+if(q.includes('manga')||q.includes('comic'))return 'Yes, black-and-white manga pages, $15 per page, paid 3-page trial first. Samples are in the Design gallery.';
+if(q.includes('interior')||q.includes('room'))return 'Yes, AI-assisted interior concepts and room visuals. A tropical living room sample is in the Design gallery.';
+if(q.includes('video'))return 'We make product ads, Shorts, Reels, TikTok edits, wedding teasers and compilations. See the Video gallery.';
+if(q.includes('web')||q.includes('site')||q.includes('shopify'))return 'Websites, landing pages and sample stores from $299. Shopify setup $799-1,499.';
+if(q.includes('logo')||q.includes('design'))return 'Logos, thumbnails, posters, manga and interior concepts. See the Design gallery.';
+if(q.includes('contact')||q.includes('whatsapp')||q.includes('order'))return 'Tap the WhatsApp button below. Tell us your project, deadline and budget.';
+if(q.includes('ai'))return 'We work AI-assisted with a human quality gate. Proof, not promises.';
+return 'I can help with video, design, manga, interior, websites and prices. For a quote, tap WhatsApp below.'}
+function send(){var q=i.value.trim();if(!q)return;l.innerHTML+='<p><b>You:</b> '+q.replace(/</g,'&lt;')+'</p><p><b>Anna:</b> '+ans(q)+'</p>';i.value='';l.scrollTop=l.scrollHeight}
+s.onclick=send;i.onkeydown=function(e){if(e.key==='Enter')send()};})();
+</script>
+</body></html>
